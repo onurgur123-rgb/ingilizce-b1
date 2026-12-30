@@ -148,7 +148,7 @@ function renderHome(el){
   ${storageOk?"":`<div class="card" style="border-color:var(--bad)"><b>İlerleme kaydedilemiyor.</b> Tarayıcı bu sayfa için depolamaya izin vermiyor. Gizli sekme kullanmayın veya sayfayı başka bir tarayıcıda açın.</div>`}
   <div class="path" aria-label="Seviye ilerlemesi">${[0,1,2].map(l=>`<div class="seg s${l}"><div class="bar"><i style="width:${k.t[l]?100*k.c[l]/k.t[l]:0}%"></i></div>
     <div class="lbl"><b>${LV[l]}</b><span>${k.c[l]} / ${k.t[l]}</span></div></div>`).join("")}</div>
-  <div class="card today">
+  <div class="card todaycard">
     ${due?`<h2>Önce tekrar</h2><p class="mute small">Unutmak üzere olduğun kelimeler seni bekliyor.</p>
       <button class="btn pri" data-act="review" style="margin-top:10px">Tekrarları yap <span class="count">${due}</span></button>
       <div style="height:14px"></div>
@@ -427,7 +427,7 @@ function renderProgress(el){
   let cal="";
   for(let i=0;i<30;i++){
     const d=addDays(first,i),key=dayKey(d),l=S.log[key],n=l?l.n+l.r:0;
-    cal+=`<i class="${n?(n>=60?"d3":n>=25?"d2":"d1"):""} ${key===dayKey()?"today":""}" title="${key}: ${l?l.n:0} yeni, ${l?l.r:0} tekrar">${i+1}</i>`;
+    cal+=`<i class="${n?(n>=60?"d3":n>=25?"d2":"d1"):""} ${key===dayKey()?"now":""}" title="${key}: ${l?l.n:0} yeni, ${l?l.r:0} tekrar">${i+1}</i>`;
   }
   let recent=0,act=0;
   for(let i=0;i<7;i++){const l=S.log[dayKey(addDays(startOfDay(),-i))];if(l&&l.n){recent+=l.n;act++;}}
