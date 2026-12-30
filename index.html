@@ -95,8 +95,8 @@ button[disabled]{opacity:.5;cursor:default}
 .seg.s0 .bar>i{background:var(--a1)}.seg.s0 .lbl b{color:var(--a1)}
 .seg.s1 .bar>i{background:var(--a2)}.seg.s1 .lbl b{color:var(--a2)}
 .seg.s2 .bar>i{background:var(--b1)}.seg.s2 .lbl b{color:var(--b1)}
-.today{border-color:var(--pri);box-shadow:0 5px 0 var(--pri-d);padding:18px}
-.today h2{margin:0 0 2px;font-size:22px}
+.todaycard{border-color:var(--pri);box-shadow:0 5px 0 var(--pri-d);padding:18px}
+.todaycard h2{margin:0 0 2px;font-size:22px}
 .count{display:inline-flex;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:var(--sun);color:#3a2a00;font-size:14px;font-weight:800;align-items:center;justify-content:center;margin-left:6px;vertical-align:middle}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -116,12 +116,12 @@ input[type=text]{font-size:22px;font-weight:700}
 .list li b{min-width:38%;font-size:17px}.list li span{color:var(--mute);flex:1}
 .dot{width:10px;height:10px;border-radius:99px;flex:none;align-self:center;background:var(--line)}
 .dot.s1{background:var(--sun)}.dot.s2{background:var(--ok)}
-.cal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
 .cal i{aspect-ratio:1;border-radius:8px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;font-weight:700;color:var(--mute)}
 .cal i.d1{background:color-mix(in srgb,var(--ok) 35%,var(--line));color:var(--ink)}
 .cal i.d2{background:color-mix(in srgb,var(--ok) 65%,var(--line));color:#fff}
 .cal i.d3{background:var(--ok);color:#fff}
-.cal i.today{outline:3px solid var(--sun)}
+.cal i.now{outline:3px solid var(--sun);outline-offset:-1px}
 .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
 .kv select{width:auto}
 .msg{font-weight:750;min-height:24px;margin-top:10px;font-size:17px}
@@ -427,7 +427,7 @@ function renderHome(el){
   ${storageOk?"":`<div class="card" style="border-color:var(--bad)"><b>İlerleme kaydedilemiyor.</b> Tarayıcı bu sayfa için depolamaya izin vermiyor. Gizli sekme kullanmayın veya sayfayı başka bir tarayıcıda açın.</div>`}
   <div class="path" aria-label="Seviye ilerlemesi">${[0,1,2].map(l=>`<div class="seg s${l}"><div class="bar"><i style="width:${k.t[l]?100*k.c[l]/k.t[l]:0}%"></i></div>
     <div class="lbl"><b>${LV[l]}</b><span>${k.c[l]} / ${k.t[l]}</span></div></div>`).join("")}</div>
-  <div class="card today">
+  <div class="card todaycard">
     ${due?`<h2>Önce tekrar</h2><p class="mute small">Unutmak üzere olduğun kelimeler seni bekliyor.</p>
       <button class="btn pri" data-act="review" style="margin-top:10px">Tekrarları yap <span class="count">${due}</span></button>
       <div style="height:14px"></div>
@@ -706,7 +706,7 @@ function renderProgress(el){
   let cal="";
   for(let i=0;i<30;i++){
     const d=addDays(first,i),key=dayKey(d),l=S.log[key],n=l?l.n+l.r:0;
-    cal+=`<i class="${n?(n>=60?"d3":n>=25?"d2":"d1"):""} ${key===dayKey()?"today":""}" title="${key}: ${l?l.n:0} yeni, ${l?l.r:0} tekrar">${i+1}</i>`;
+    cal+=`<i class="${n?(n>=60?"d3":n>=25?"d2":"d1"):""} ${key===dayKey()?"now":""}" title="${key}: ${l?l.n:0} yeni, ${l?l.r:0} tekrar">${i+1}</i>`;
   }
   let recent=0,act=0;
   for(let i=0;i<7;i++){const l=S.log[dayKey(addDays(startOfDay(),-i))];if(l&&l.n){recent+=l.n;act++;}}
