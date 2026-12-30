@@ -6,87 +6,7 @@
 <title>İngilizce B1 – Kelime Öğren</title>
 <meta name="claude:search" content="Türkçe konuşanlar için sıfırdan B1 düzeyine İngilizce kelime ve dil bilgisi çalışma sayfası. Kullanıcı küçük turlarda yeni kelime öğrenir, aralıklı tekrar yapar, dil bilgisi derslerini okur ve kelimelere dokunarak cümle kurar. Sade, kart tabanlı, telefona uygun bir arayüzü vardır; kelime kartı ve flashcard uygulamasına benzer.">
 <style>
-:root{
-  --bg:#f6f4ef;--card:#ffffff;--ink:#1d2433;--mute:#6b7385;--line:#e4e0d6;
-  --pri:#2f6fed;--pri-ink:#fff;--ok:#1f9d61;--bad:#d64545;--warn:#d98a1c;--soft:#eaf1ff;
-  --a1:#1f9d61;--a2:#2f6fed;--b1:#8a4fd8;
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#12151c;--card:#1b202b;--ink:#eef1f6;--mute:#98a1b3;--line:#2b3242;
-  --pri:#5b8ff5;--pri-ink:#0b1020;--ok:#3cc483;--bad:#f07070;--warn:#f0b04a;--soft:#1f2a44;
-}}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-#app{max-width:560px;margin:0 auto;padding:16px 16px 92px;min-height:100%}
-h1{font-size:22px;margin:4px 0 2px}h2{font-size:17px;margin:20px 0 8px}
-p{margin:6px 0}.mute{color:var(--mute)}.small{font-size:13px}.center{text-align:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
-button:active{transform:scale(.98)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
-.btn{display:block;width:100%;font-weight:600;font-size:17px;padding:15px}
-.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
-.btn.ghost{background:transparent}
-.btn[disabled]{opacity:.45;cursor:default}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.big{font-size:40px;font-weight:700;line-height:1.15;word-break:break-word}
-.ipa{color:var(--mute);font-size:16px}
-.tr{font-size:24px;font-weight:600;margin-top:10px}
-.ex{margin-top:14px;padding:12px;border-radius:12px;background:var(--soft)}
-.ex .en{font-size:18px}.ex .tr2{color:var(--mute);margin-top:2px}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;vertical-align:middle}
-.tag.l0{background:var(--a1)}.tag.l1{background:var(--a2)}.tag.l2{background:var(--b1)}
-.tag.cog{background:var(--warn)}
-.spk{border-radius:99px;width:52px;height:52px;padding:0;font-size:22px;flex:none}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;font-size:18px;padding:14px}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
-.rate button{font-weight:600;padding:14px 6px}
-.rate .r1{border-color:var(--bad);color:var(--bad)}.rate .r2{border-color:var(--warn);color:var(--warn)}.rate .r3{border-color:var(--ok);color:var(--ok)}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .3s}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.top .bar{flex:1}.top button{padding:6px 12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--mute)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;max-width:140px;border:0;border-radius:0;background:transparent;padding:10px 4px;font-size:12px;color:var(--mute)}
-nav button b{display:block;font-size:20px;font-weight:400}
-nav button.on{color:var(--pri);font-weight:700}
-input[type=text],input[type=search],select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;gap:10px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--line)}
-.list li b{min-width:38%}.list li span{color:var(--mute);flex:1}
-.dot{width:10px;height:10px;border-radius:99px;flex:none;align-self:center;background:var(--line)}
-.dot.s1{background:var(--warn)}.dot.s2{background:var(--ok)}
-.cal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-.cal i{aspect-ratio:1;border-radius:6px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;font-style:normal;color:var(--mute)}
-.cal i.d1{background:color-mix(in srgb,var(--ok) 35%,var(--line));color:var(--ink)}
-.cal i.d2{background:color-mix(in srgb,var(--ok) 65%,var(--line));color:#fff}
-.cal i.d3{background:var(--ok);color:#fff}
-.cal i.today{outline:2px solid var(--pri)}
-.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
-.kv select{width:auto}
-.msg{font-weight:600;min-height:24px;margin-top:8px}
-.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
-.ans{min-height:58px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;min-height:50px}
-.tile{padding:9px 13px;font-size:18px;border-radius:10px}
-.ans .tile{background:var(--soft);border-color:var(--pri)}
-.ans .end{font-size:22px;font-weight:700;color:var(--mute)}
-.pat{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--soft);border-radius:10px;padding:10px;margin:10px 0}
-.les{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:8px 0}
-.les .n{width:34px;height:34px;border-radius:99px;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.les.done .n{background:var(--ok);color:#fff}
-.les span{flex:1}
-.exl{padding:8px 0;border-bottom:1px solid var(--line)}.exl:last-child{border:0}
-#dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
-#dlg[hidden]{display:none}
-#dlg .card{max-width:380px;width:100%}
-textarea{font:13px ui-monospace,Menlo,Consolas,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;height:90px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/*__STYLE__*/
 </style>
 </head>
 <body>
@@ -197,11 +117,17 @@ function options(id,field){
 /* ---------- görünüm ---------- */
 let view="home";
 let session=null;
-const NAV=[["home","🏠","Bugün"],["grammar","🧩","Dil bilgisi"],["practice","✏️","Pratik"],["words","📚","Kelimeler"],["progress","📈","İlerleme"]];
+const IC={
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+  grammar:'<path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="1.5"/>',
+  practice:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
+  words:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+  progress:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>'};
+const NAV=[["home","Bugün"],["grammar","Dil bilgisi"],["practice","Pratik"],["words","Kelimeler"],["progress","İlerleme"]];
 function renderNav(){
   const nav=$("#nav");
   nav.style.display=session?"none":"flex";
-  nav.innerHTML=NAV.map(([k,i,t])=>`<button data-go="${k}" class="${view===k?"on":""}"><b>${i}</b>${t}</button>`).join("");
+  nav.innerHTML=NAV.map(([k,t])=>`<button data-go="${k}" class="${view===k?"on":""}" ${view===k?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</button>`).join("");
 }
 function go(v){view=v;session=null;lesson=-1;render();window.scrollTo(0,0);}
 function render(){
@@ -214,38 +140,32 @@ function render(){
 function renderHome(el){
   const k=counts(),due=dueIds().length,left=k.total-k.learned,size=S.set.size;
   const today=S.log[dayKey()]||{n:0,r:0};
-  const first=k.learned===0;
+  const first=k.learned===0,st=streak(),nl=nextLesson();
   el.innerHTML=`
-  <h1>İngilizce B1 Kelime</h1>
-  <p class="mute">${first?"Hoş geldin. Küçük adımlarla, her seferinde yalnızca "+size+" kelime.":"Bugün "+today.n+" yeni kelime, "+today.r+" tekrar yaptın."}</p>
+  <div class="hd"><div><h1>${first?"Merhaba! İlk kelimelerine hazır mısın?":"Bugün de birkaç kelime?"}</h1>
+    <p class="mute">${first?"Her turda yalnızca "+size+" kelime. Acele yok.":"Bugün "+today.n+" yeni kelime öğrendin, "+today.r+" tekrar yaptın."}</p></div>
+    <div class="streak ${st?"":"off"}" title="Art arda çalışılan gün">🔥 ${st} <small>gün</small></div></div>
   ${storageOk?"":`<div class="card" style="border-color:var(--bad)"><b>İlerleme kaydedilemiyor.</b> Tarayıcı bu sayfa için depolamaya izin vermiyor. Gizli sekme kullanmayın veya sayfayı başka bir tarayıcıda açın.</div>`}
-  <div class="stats">
-    <div class="stat"><b>${k.learned}</b><span>öğrenilen</span></div>
-    <div class="stat"><b>${due}</b><span>tekrar bekliyor</span></div>
-    <div class="stat"><b>${streak()}</b><span>gün seri</span></div>
+  <div class="path" aria-label="Seviye ilerlemesi">${[0,1,2].map(l=>`<div class="seg s${l}"><div class="bar"><i style="width:${k.t[l]?100*k.c[l]/k.t[l]:0}%"></i></div>
+    <div class="lbl"><b>${LV[l]}</b><span>${k.c[l]} / ${k.t[l]}</span></div></div>`).join("")}</div>
+  <div class="card today">
+    ${due?`<h2>Önce tekrar</h2><p class="mute small">Unutmak üzere olduğun kelimeler seni bekliyor.</p>
+      <button class="btn pri" data-act="review" style="margin-top:10px">Tekrarları yap <span class="count">${due}</span></button>
+      <div style="height:14px"></div>
+      <button class="btn" data-act="learn" ${left?"":"disabled"}>${left?size+" yeni kelime öğren":"Tüm kelimeler tamamlandı"}</button>`
+    :`<h2>${first?"Başlayalım":"Tekrar yok, sıra yeni kelimede"}</h2><p class="mute small">Bir tur yaklaşık 3–5 dakika sürer.</p>
+      <button class="btn pri" data-act="learn" style="margin-top:10px" ${left?"":"disabled"}>${left?size+" yeni kelime öğren":"Tüm kelimeler tamamlandı"}</button>`}
   </div>
-  <div class="card">
-    ${due?`<p><b>1. Önce tekrar</b> <span class="mute small">– unutmadan pekiştir</span></p>
-    <button class="btn pri" data-act="review">Tekrarları yap (${due})</button>
-    <p style="margin-top:16px"><b>2. Sonra yeni kelime</b></p>`:`<p><b>${first?"Başlayalım":"Tekrar yok, yeni kelimeye geç"}</b></p>`}
-    <button class="btn ${due?"":"pri"}" data-act="learn" ${left?"":"disabled"}>${left?size+" yeni kelime öğren":"Tüm kelimeler tamamlandı 🎉"}</button>
-    <p class="small mute center" style="margin-top:10px">Bir tur yaklaşık 3–5 dakika sürer. İstediğin kadar tur yap; süre zorunluluğu yok.</p>
-  </div>
-  <div class="card">
-    <div class="kv" style="padding-top:0"><b>Toplam ilerleme</b><span class="mute">${k.learned} / ${k.total}</span></div>
-    <div class="bar"><i style="width:${k.total?100*k.learned/k.total:0}%"></i></div>
-    ${[0,1,2].map(l=>`<div class="kv small"><span><span class="tag l${l}">${LV[l]}</span></span><span class="mute">${k.c[l]} / ${k.t[l]}</span></div>
-    <div class="bar"><i style="width:${k.t[l]?100*k.c[l]/k.t[l]:0}%;background:var(--${["a1","a2","b1"][l]})"></i></div>`).join("")}
-  </div>
-  ${nextLesson()>=0?`<div class="card"><b>Dil bilgisi</b> <span class="mute small">– ${Object.keys(S.gram).length} / ${G.length} ders</span>
-    <p class="mute small">Sıradaki ders: ${esc(G[nextLesson()].t)}</p>
-    <button class="btn" data-lesson="${nextLesson()}">Derse başla</button></div>`:""}
-  ${first?`<div class="card small"><b>Nasıl çalışır?</b>
-    <p>1) Kelimeyle tanışırsın: anlamı, okunuşu ve basit bir cümle.</p>
-    <p>2) Dört seçenekten doğru anlamı seçersin. Yanlış yaparsan sorun değil, kelime tur sonunda yeniden gelir.</p>
-    <p>3) Sistem her kelimeyi tam unutmaya başlayacağın gün yeniden sorar. Sen yalnızca “Bugün” ekranındaki düğmelere bas.</p>
-    <p><b>Bilemezsen</b> “Bilmiyorum”a bas: kelime anlamı, okunuşu ve örnek cümlesiyle yeniden anlatılır; aynı turun sonunda ve ertesi gün yeniden sorulur. Bilemediklerin Pratik sekmesindeki “Zorlandıklarım” listesinde birikir. Ceza yoktur.</p>
-    <p><b>Geri dönmek için</b> üstteki “‹ Geri” düğmesiyle önceki karta dönebilirsin.</p></div>`:""}`;
+  ${nl>=0?`<div class="card"><div class="kv" style="padding-top:0"><h2 style="margin:0">Dil bilgisi</h2><span class="mute small">${Object.keys(S.gram).length} / ${G.length} ders</span></div>
+    <p class="mute">${nl+1}. ders: ${esc(G[nl].t)}</p>
+    <button class="btn" data-lesson="${nl}" style="margin-top:8px">Derse başla</button></div>`:""}
+  ${hardIds().length?`<div class="card"><div class="kv" style="padding-top:0"><h2 style="margin:0">Zorlandıkların</h2><span class="count">${hardIds().length}</span></div>
+    <button class="btn" data-prac="hard" style="margin-top:8px">Yeniden çalış</button></div>`:""}
+  ${first?`<div class="card small"><h2 style="margin-top:0">Nasıl çalışır?</h2>
+    <p>Kelimeyle tanışırsın: anlamı, okunuşu ve basit bir cümle. Sonra dört seçenekten doğru anlamı seçersin.</p>
+    <p>Sistem her kelimeyi tam unutmaya başlayacağın gün yeniden sorar. Sen yalnızca bu ekrandaki düğmelere bas.</p>
+    <p><b>Bilemezsen</b> “Bilmiyorum”a bas: kelime yeniden anlatılır, tur sonunda ve ertesi gün tekrar sorulur. Ceza yoktur.</p>
+    <p><b>Geri dönmek için</b> üstteki “‹ Geri” düğmesini kullan.</p></div>`:""}`;
 }
 
 /* ---------- oturum ---------- */
@@ -373,7 +293,8 @@ function renderSession(el){
       <button class="btn pri" data-act="next" style="margin-top:10px">Devam</button>`
     :`<div class="row"><button data-act="idk">Bilmiyorum</button><button class="btn pri" style="font-size:16px;padding:12px" data-act="check" ${st.sel.length?"":"disabled"}>Kontrol et</button></div>`}`;
   }
-  el.innerHTML=top+body;
+  const fresh=s.shown!==st;s.shown=st;
+  el.innerHTML=top+`<div class="${fresh?"step":""}">${body}</div>`;
   const ti=$("#ti");if(ti)ti.focus();
 }
 function answerMc(btn){
@@ -408,21 +329,26 @@ function answerType(idk){
   $("#after").innerHTML=`<p class="msg ${ok?"ok":"bad"}">${ok?"Doğru!":"Doğrusu: "+esc(clean(w[0]))}</p>${ok?exBlock(w):explain(w)}`;
   $("#tf button").textContent="Devam";$("#tf button").focus();
 }
+function confetti(){
+  const c=["var(--sun)","var(--a1)","var(--a2)","var(--b1)"];let h="";
+  for(let i=0;i<18;i++)h+=`<i aria-hidden="true" style="left:${4+i*5.3}%;background:${c[i%4]};animation-delay:${(i*37%10)/14}s"></i>`;
+  return h;
+}
 function renderEnd(el){
   const s=session,due=dueIds().length,left=nextNew(1).length;
   const title={learn:s.n+" yeni kelime öğrendin!",review:"Tekrar turu tamam!",practice:"Pratik tamam!",gram:"Ders tamamlandı!"}[s.from];
   const word=s.from==="gram"||s.from==="practice"?"soruda":"kelimede";
   if(s.from==="gram"){
     const nx=s.lesson+1<G.length?s.lesson+1:-1;
-    el.innerHTML=`<div class="card center" style="margin-top:40px"><div style="font-size:54px">${s.miss?"👍":"🎉"}</div><h1>${title}</h1>
+    el.innerHTML=`<div class="card fin">${confetti()}<div class="emo">${s.miss?"👍":"🎉"}</div><h1>${title}</h1>
       <p class="mute">${s.miss?s.miss+" cümlede zorlandın. Dersi istediğin zaman yeniden yapabilirsin.":"Bütün cümleleri ilk seferde kurdun."}</p></div>
       ${nx>=0?`<button class="btn pri" data-lesson="${nx}">Sıradaki ders: ${esc(G[nx].t)}</button><div style="height:10px"></div>`:""}
       <button class="btn" data-lesson="${s.lesson}">Bu dersi yeniden oku</button><div style="height:10px"></div>
       <button class="btn ghost" data-go="grammar">Derslere dön</button>`;
     return;
   }
-  el.innerHTML=`<div class="card center" style="margin-top:40px">
-    <div style="font-size:54px">${s.miss?"👍":"🎉"}</div><h1>${title}</h1>
+  el.innerHTML=`<div class="card fin">${confetti()}
+    <div class="emo">${s.miss?"👍":"🎉"}</div><h1>${title}</h1>
     <p class="mute">${s.miss?s.miss+" "+word+" zorlandın"+(s.from==="practice"?".":"; onlar daha sık sorulacak."):"Hepsini ilk seferde bildin."}</p>
     ${s.from==="learn"?`<p class="small mute">Bu kelimeler yarın tekrar ekranına gelecek.</p>`:""}
   </div>

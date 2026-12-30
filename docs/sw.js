@@ -1,6 +1,6 @@
 /* Sayfayı ilk açılışta telefona kaydeder; sonraki açılışlar internetsiz çalışır.
    Uygulamayı güncellerken CACHE adındaki sürümü artırın. */
-const CACHE = "ingilizce-b1-v1";
+const CACHE = "ingilizce-b1-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

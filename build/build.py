@@ -1,4 +1,5 @@
 """Tek dosyalık, çevrimdışı çalışan uygulamayı üretir: ../ingilizce-b1.html"""
+import base64
 import json
 import sys
 from pathlib import Path
@@ -26,6 +27,19 @@ def main() -> int:
             return 1
         rows.append([w["w"], LEVELS[w["lv"]], ", ".join(w["pos"]), w.get("ipa", ""),
                      w["tr"], w["en"], w["trs"], int(w.get("c", 0))])
+
+    try:
+        style = (HERE / "style.css").read_text(encoding="utf-8")
+        faces = []
+        for name, rng in (("latin-ext", "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB"),
+                          ("latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122")):
+            raw = (HERE / "fonts" / f"bricolage-grotesque-{name}-wght-normal.woff2").read_bytes()
+            faces.append('@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;'
+                         f'src:url(data:font/woff2;base64,{base64.b64encode(raw).decode()}) format("woff2");unicode-range:{rng}}}')
+    except OSError as exc:
+        print(f"Stil veya yazı tipi okunamadı: {exc}", file=sys.stderr)
+        return 1
+    template = template.replace("/*__STYLE__*/", style.replace("/*__FONTS__*/", "\n".join(faces)))
 
     data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     if any(k not in template for k in ("/*__FSRS__*/", "/*__DATA__*/[]", "/*__GRAMMAR__*/[]")):
